@@ -1,0 +1,284 @@
+/* ==========================================================================
+   YASH VILAS BORSE - DATA ANALYST PORTFOLIO
+   Design System: Obsidian Teal & Sunset Amber Palette
+   Deep Slate Noir (#060911), Emerald Teal (#00f0b5), Sunset Coral (#ff6b35), Gold (#ffaa00)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg-dark: #060911;
+  --bg-card: rgba(12, 17, 30, 0.85);
+  --bg-card-hover: rgba(18, 25, 44, 0.95);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(0, 240, 181, 0.4);
+  --accent-teal: #00f0b5;
+  --accent-orange: #ff6b35;
+  --accent-gold: #ffaa00;
+  --accent-purple: #a855f7;
+  --text-main: #ffffff;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Custom Selection */
+::selection {
+  background-color: #ff6b35;
+  color: #ffffff;
+}
+
+/* Typography Utility */
+.font-space {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono {
+  font-family: 'Fira Code', monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060911;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6b35;
+}
+
+/* Glowing Background Orbs */
+.ambient-glow {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.16;
+}
+
+.glow-cyan, .glow-teal {
+  width: 450px;
+  height: 450px;
+  background: #00f0b5;
+  top: 5%;
+  left: -5%;
+}
+
+.glow-orange, .glow-amber {
+  width: 500px;
+  height: 500px;
+  background: #ff6b35;
+  bottom: 10%;
+  right: -5%;
+}
+
+.glow-purple {
+  width: 480px;
+  height: 480px;
+  background: #8b5cf6;
+  top: 45%;
+  left: 35%;
+}
+
+/* Preloader Screen */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #060911;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+}
+
+#preloader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Grid Pattern Background for Cards */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 15px 40px rgba(0, 240, 181, 0.12);
+  transform: translateY(-3px);
+}
+
+/* Gradient Text */
+.text-gradient-cyan-orange {
+  background: linear-gradient(135deg, #00f0b5 0%, #ffaa00 50%, #ff6b35 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-hero {
+  background: linear-gradient(135deg, #ffffff 15%, #00f0b5 60%, #ff6b35 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gradient Borders */
+.border-gradient {
+  position: relative;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.4), rgba(0, 240, 181, 0.4));
+  padding: 1px;
+}
+
+/* Pulse Glow Keyframes */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 6s ease-in-out infinite 2s;
+}
+
+/* Interactive Dashboard View Container */
+#dashboard-view {
+  display: none;
+}
+
+#dashboard-view.active {
+  display: block;
+}
+
+/* Chart Bars */
+.chart-bar {
+  transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
+}
+
+/* Custom Slicer Button Active State */
+.slicer-btn {
+  transition: all 0.2s ease;
+}
+
+.slicer-btn.active {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.25), rgba(0, 240, 181, 0.25));
+  border-color: #00f0b5;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(0, 240, 181, 0.3);
+}
+
+/* Dashboard Tab Switcher */
+.dash-tab-btn {
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.dash-tab-btn.active {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.3), rgba(0, 240, 181, 0.3));
+  border-color: #00f0b5;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(0, 240, 181, 0.3);
+}
+
+/* Notification Toast */
+#toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  transform: translateY(150%);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Project Video Player Styling */
+.project-video-container {
+  position: relative;
+  width: 100%;
+  background: #080d18;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.project-video {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  background: #080d18;
+  transition: transform 0.4s ease;
+}
+
+@media (min-width: 640px) {
+  .project-video {
+    height: 240px;
+  }
+}
